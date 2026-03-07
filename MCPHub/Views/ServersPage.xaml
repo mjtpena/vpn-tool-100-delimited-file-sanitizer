@@ -1,0 +1,53 @@
+﻿<Page
+    x:Class="MCPHub.Views.ServersPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:MCPHub.Models">
+    <Grid Padding="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <CommandBar Grid.Row="0">
+            <AppBarButton Icon="Refresh" Label="Refresh" Click="OnRefreshClicked" />
+        </CommandBar>
+
+        <ListView Grid.Row="1"
+                  ItemsSource="{Binding Servers}"
+                  IsItemClickEnabled="True"
+                  SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:McpServer">
+                    <Border BorderBrush="{ThemeResource SystemControlHighlightAccentBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12"
+                            Margin="0 0 0 12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{x:Bind Name}" FontSize="18" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind TransportType}" Opacity="0.7" />
+                                <TextBlock Text="{x:Bind string.Join(\", \", RegisteredInApps)}" Opacity="0.7" />
+                                <TextBlock Text="{x:Bind Status}" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <ToggleSwitch Header="Enabled"
+                                              IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
+                                              Toggled="OnToggleServer"
+                                              Tag="{x:Bind Id}" />
+                                <Button Content="Start" Click="OnStartClicked" Tag="{x:Bind Id}" />
+                                <Button Content="Stop" Click="OnStopClicked" Tag="{x:Bind Id}" />
+                                <Button Content="Restart" Click="OnRestartClicked" Tag="{x:Bind Id}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

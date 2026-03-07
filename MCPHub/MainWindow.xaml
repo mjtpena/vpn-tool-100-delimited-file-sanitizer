@@ -1,0 +1,23 @@
+﻿<Window
+    x:Class="MCPHub.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MCPHub"
+    xmlns:views="using:MCPHub.Views"
+    Title="MCPHub"
+    Width="1200"
+    Height="800">
+    <NavigationView x:Name="RootNav"
+                    IsSettingsVisible="False"
+                    PaneDisplayMode="Left"
+                    SelectionChanged="OnNavigationSelectionChanged">
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Servers" Icon="Library" Tag="servers" />
+            <NavigationViewItem Content="Details" Icon="View" Tag="detail" />
+            <NavigationViewItem Content="Discover" Icon="World" Tag="discover" />
+            <NavigationViewItem Content="Logs" Icon="Preview" Tag="logs" />
+            <NavigationViewItem Content="Settings" Icon="Setting" Tag="settings" />
+        </NavigationView.MenuItems>
+        <Frame x:Name="ContentFrame" />
+    </NavigationView>
+</Window>
