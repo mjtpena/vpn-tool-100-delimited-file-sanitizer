@@ -1,0 +1,50 @@
+﻿<Page
+    x:Class="MCPHub.Views.ServerDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:MCPHub.Models">
+    <ScrollViewer>
+        <StackPanel Padding="16" Spacing="12">
+            <ComboBox x:Name="ServerPicker"
+                      Header="Select server"
+                      ItemsSource="{x:Bind AvailableServers}"
+                      DisplayMemberPath="Name"
+                      SelectionChanged="OnServerSelectionChanged" />
+
+            <TextBlock Text="Tools" FontSize="18" FontWeight="SemiBold" />
+            <ListView ItemsSource="{Binding Tools}">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:McpTool">
+                        <StackPanel>
+                            <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Bind Description}" Opacity="0.7" />
+                            <Button Content="Test tool" Click="OnTestToolClicked" Tag="{x:Bind Name}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <TextBlock Text="Resources" FontSize="18" FontWeight="SemiBold" />
+            <ListView ItemsSource="{Binding Resources}">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:McpResource">
+                        <StackPanel>
+                            <TextBlock Text="{x:Bind Uri}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Bind Description}" Opacity="0.7" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <TextBox Header="Tool input (JSON)"
+                     Text="{Binding ToolInputJson, Mode=TwoWay}"
+                     AcceptsReturn="True"
+                     Height="120" />
+            <TextBox Header="Response"
+                     Text="{Binding RawResponse}"
+                     AcceptsReturn="True"
+                     IsReadOnly="True"
+                     Height="180" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

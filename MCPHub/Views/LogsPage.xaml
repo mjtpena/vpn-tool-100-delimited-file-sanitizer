@@ -1,0 +1,35 @@
+﻿<Page
+    x:Class="MCPHub.Views.LogsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:MCPHub.Models">
+    <Grid Padding="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+            <ComboBox Header="Server"
+                      ItemsSource="{x:Bind AvailableServers}"
+                      DisplayMemberPath="Name"
+                      SelectionChanged="OnServerChanged" />
+            <ComboBox Header="Direction"
+                      ItemsSource="{x:Bind Directions}"
+                      SelectionChanged="OnDirectionChanged" />
+            <Button Content="Refresh" Click="OnRefresh" />
+        </StackPanel>
+
+        <ListView Grid.Row="1" ItemsSource="{Binding Entries}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:LogEntry">
+                    <StackPanel>
+                        <TextBlock Text="{x:Bind Timestamp}" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Bind Direction}" />
+                        <TextBlock Text="{x:Bind Message}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
